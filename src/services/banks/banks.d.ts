@@ -26,19 +26,40 @@ type BankInfo = {
 	}
 };
 
-type BankCreditCard = {
+// The backend's /banks/:id/credit-cards endpoint returns this shape
+// (BankCreditCardResponseDto). It differs from CreditCard: `balance` instead
+// of `currentBalance`, Decimals serialized as strings, and missing
+// `overLimitTolerance`/`nextPaymentDueDate`. Mapped to CreditCard in the service.
+// TODO: remove when backend returns CreditCardResponseDto from this endpoint.
+type BankCreditCardRaw = {
 	id: string;
 	accountId: string;
 	accountName: string;
-	balance: number;
-	creditLimit: number;
+	name: string;
+	color: string | null;
+	icon: string | null;
+	balance: string | number;
+	creditLimit: string | number;
 	cutDay: number;
-	paymentDay: number;
-	interestRate: number;
-	noInterestMonths: number;
+	paymentDueDays: number;
+	paymentDay: number | null;
+	interestRate: string | number;
+	availableCredit: string | number;
 	createdAt: string;
 	updatedAt: string;
 };
+
+// CreditCard as returned by /banks/:id/credit-cards: the endpoint does not
+// return billing-cycle dates, the payment account, nor the computed paymentAccount
+// object, so they are excluded instead of faked.
+type BankCreditCard = Omit<
+	CreditCard,
+	| "currentCycleCutDate"
+	| "currentCyclePaymentDueDate"
+	| "paymentAccountId"
+	| "paymentAccount"
+	| "nextPaymentDueDate"
+>;
 
 type BankLoan = {
 	id: string;
@@ -70,6 +91,8 @@ type BankService = {
 	createBank: (payload: CreateBankPayload) => Promise<Bank>;
 	updateBank: (id: string, payload: UpdateBankPayload) => Promise<Bank>;
 	deleteBank: (id: string) => Promise<void>;
+	deleteBankPermanent: (id: string) => Promise<void>;
+	activateBank: (id: string) => Promise<Bank>;
 	getBankIncomeVsExpenses: (id: string, period: PeriodType) => Promise<IncomeVsExpenses>;
 	getBankAccounts: (id: string) => Promise<import("../accounts/accounts").Account[]>;
 	getBankCreditCards: (id: string) => Promise<BankCreditCard[]>;

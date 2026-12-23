@@ -30,6 +30,14 @@ export const bankService: BankService = {
 	deleteBank: async (id: string): Promise<void> => {
 		await httpClient.delete(`/banks/${id}`);
 	},
+	deleteBankPermanent: async (id: string): Promise<void> => {
+		await httpClient.delete(`/banks/${id}/permanent`);
+	},
+
+	activateBank: async (id: string): Promise<Bank> => {
+		const response = await httpClient.patch<APIResponse<Bank>>(`/banks/${id}/activate`);
+		return unwrap<Bank>(response);
+	},
 
 	getBankIncomeVsExpenses: async (id: string, period: PeriodType): Promise<IncomeVsExpenses> => {
 		const response = await httpClient.get<APIResponse<IncomeVsExpenses>>(
@@ -51,16 +59,26 @@ export const bankService: BankService = {
 	},
 
 	getBankCreditCards: async (id: string): Promise<BankCreditCard[]> => {
-		const response = await httpClient.get<APIResponse<BankCreditCard[]>>(
+		const response = await httpClient.get<APIResponse<BankCreditCardRaw[]>>(
 			`/banks/${id}/credit-cards`,
 		);
-		const raw = unwrap<BankCreditCard[]>(response);
-		// Normalize Decimal-as-string fields from Prisma
+		const raw = unwrap<BankCreditCardRaw[]>(response);
+		// Map BankCreditCardResponseDto → CreditCard (canonical entity).
+		// TODO: remove this mapping when backend returns CreditCardResponseDto.
 		return raw.map((card) => ({
-			...card,
-			balance: Number(card.balance),
+			id: card.id,
+			accountId: card.accountId,
+			name: card.name,
+			color: card.color,
+			icon: card.icon,
 			creditLimit: Number(card.creditLimit),
+			cutDay: card.cutDay,
+			paymentDueDays: card.paymentDueDays,
 			interestRate: Number(card.interestRate),
+			availableCredit: Number(card.availableCredit),
+			currentBalance: Number(card.balance),
+			createdAt: card.createdAt,
+			updatedAt: card.updatedAt,
 		}));
 	},
 

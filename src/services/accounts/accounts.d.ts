@@ -32,13 +32,15 @@ type AccountService = {
 	createAccount: (payload: CreateAccountPayload) => Promise<Account>;
 	updateAccount: (id: string, payload: UpdateAccountPayload) => Promise<Account>;
 	deleteAccount: (id: string) => Promise<void>;
+	deleteAccountPermanent: (id: string) => Promise<void>;
+	activateAccount: (id: string) => Promise<Account>;
 };
 
 // ====================== METHOD TYPES =========================
 
 type AccountParams = {
 	search?: string;
-	type?: AccountType;
+	type?: AccountType | "SAVINGS";
 	bankId?: string;
 	isActive?: boolean;
 	sortBy?: "balance" | "name" | "createdAt";
@@ -47,6 +49,7 @@ type AccountParams = {
 	perPage?: number;
 	info?: boolean;
 	groupedBy?: AccountGrouped;
+	excludeSavings?: boolean;
 };
 
 type getAccountsResponse = {

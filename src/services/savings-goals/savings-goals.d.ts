@@ -29,6 +29,8 @@ type SavingsGoalService = {
 	createSavingsGoal: (payload: CreateSavingsGoalPayload) => Promise<SavingsGoal>;
 	updateSavingsGoal: (id: string, payload: UpdateSavingsGoalPayload) => Promise<SavingsGoal>;
 	deleteSavingsGoal: (id: string) => Promise<void>;
+	deleteSavingsGoalPermanent: (id: string) => Promise<void>;
+	activateSavingsGoal: (id: string) => Promise<SavingsGoal>;
 };
 
 // ====================== METHOD TYPES =========================
