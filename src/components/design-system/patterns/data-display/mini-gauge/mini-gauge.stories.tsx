@@ -40,3 +40,14 @@ export const Full: Story = {
 	},
 	render: (args) => <MiniGauge {...args} />,
 };
+
+export const Large: Story = {
+	args: {
+		value: 1089026,
+		max: 1900000,
+		label: "Uso de crédito",
+		size: "lg",
+		formatValue: (value: number) => `$${(value / 100).toFixed(2)}`,
+	},
+	render: (args) => <MiniGauge {...args} />,
+};

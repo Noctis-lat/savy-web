@@ -48,9 +48,9 @@ export const ActiveBudgetsCard = ({
 					{visible.map((budget) => (
 						<ProgressBar
 							key={budget.id}
-							label={budget.categoryName}
-							current={budget.spent}
-							total={budget.budget}
+							label={budget.name}
+							current={budget.totalSpent}
+							total={budget.totalPlanned}
 							currency={currency}
 							locale={locale}
 						/>

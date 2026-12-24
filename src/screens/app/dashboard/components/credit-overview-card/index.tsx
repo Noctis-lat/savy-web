@@ -59,6 +59,7 @@ export const CreditOverviewCard = ({
 								value={totalUsed}
 								max={totalLimit}
 								label="Uso de crédito"
+								size="lg"
 								formatValue={(value) => formatCurrency(value, currency, locale)}
 							/>
 						</div>

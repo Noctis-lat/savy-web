@@ -17,11 +17,17 @@ type DashboardAccountDistribution = {
 
 type DashboardActiveBudget = {
 	id: string;
-	categoryName: string;
-	spent: number;
-	budget: number;
-	percentage: number;
-	remaining: number;
+	name: string;
+	color: string | null;
+	icon: string | null;
+	kind: BudgetKind;
+	period: BudgetPeriod | null;
+	periodStart: string;
+	periodEnd: string;
+	totalPlanned: number;
+	totalSpent: number;
+	totalRemaining: number;
+	totalPercentage: number;
 };
 
 type DashboardSavingsGoal = {

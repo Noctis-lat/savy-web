@@ -98,6 +98,14 @@ export const Dashboard = (): React.ReactElement => {
 							locale={locale}
 						/>
 					</ScaleFadeIn>
+
+					<ScaleFadeIn className="lg:col-span-1">
+						<SubscriptionsCard
+							recurringExpenses={data.recurringExpenses}
+							currency={currency}
+							locale={locale}
+						/>
+					</ScaleFadeIn>
 				</div>
 
 				<div className="flex flex-col gap-4 flex-1">
@@ -119,14 +127,6 @@ export const Dashboard = (): React.ReactElement => {
 					<ScaleFadeIn className="lg:col-span-1">
 						<SavingsGoalsCard
 							goals={data.savingsGoals}
-							currency={currency}
-							locale={locale}
-						/>
-					</ScaleFadeIn>
-
-					<ScaleFadeIn className="lg:col-span-1">
-						<SubscriptionsCard
-							recurringExpenses={data.recurringExpenses}
 							currency={currency}
 							locale={locale}
 						/>
