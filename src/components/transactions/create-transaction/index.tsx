@@ -17,6 +17,8 @@ type CreateTransactionProps = {
 	size?: "default" | "icon" | "xs" | "sm" | "lg" | "icon-xs" | "icon-sm" | "icon-lg";
 	accountId?: string;
 	className?: string;
+	/** Custom element that opens the modal. Overrides `mode` when provided. */
+	trigger?: React.ReactElement;
 };
 
 export const CreateTransaction = ({
@@ -24,6 +26,7 @@ export const CreateTransaction = ({
 	size = "default",
 	accountId,
 	className,
+	trigger,
 }: CreateTransactionProps): React.ReactElement => {
 	const [open, setOpen] = useState<boolean>(false);
 
@@ -65,7 +68,9 @@ export const CreateTransaction = ({
 				actions={<CreateTransactionSubmit onSuccess={() => handleOpenChange(false)} />}
 				showCancel
 			>
-				{mode === "icon" ? (
+				{trigger ? (
+					trigger
+				) : mode === "icon" ? (
 					<Button
 						variant="ghost"
 						size="icon-sm"

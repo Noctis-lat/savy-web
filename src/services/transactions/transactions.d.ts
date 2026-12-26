@@ -22,10 +22,18 @@ type Transaction = {
 /** A transaction the user can edit (statement-generated installments excluded). */
 type EditableTransaction = Transaction & { type: Exclude<TransactionType, "INSTALLMENT"> };
 
+/**
+ * Cash-flow totals for the same filters as the list (`info=true`).
+ * Amounts use the same units as `Transaction.amount`.
+ */
 type TransactionsInfo = {
-	netWorth: number;
-	liquidity: number;
-	debt: number;
+	totalIncome: number;
+	/** Can be negative when installment-plan refunds outweigh expenses. */
+	totalExpenses: number;
+	/** totalIncome - totalExpenses */
+	netFlow: number;
+	/** null when the request has no bounded date range. */
+	comparison: TransactionsInfoComparison | null;
 };
 
 /** Totals for the previous range, computed by the API from the current period. */
