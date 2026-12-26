@@ -26,7 +26,24 @@ type TransactionsInfo = {
 	netWorth: number;
 	liquidity: number;
 	debt: number;
-}
+};
+
+/** Totals for the previous range, computed by the API from the current period. */
+type TransactionsInfoComparison = {
+	from: string;
+	to: string;
+	totalIncome: number;
+	totalExpenses: number;
+	netFlow: number;
+	change: TransactionsInfoChange;
+};
+
+/** Percent change vs the previous range (2 decimals); null when the previous value was 0. */
+type TransactionsInfoChange = {
+	totalIncome: number | null;
+	totalExpenses: number | null;
+	netFlow: number | null;
+};
 
 // ====================== SERVICE =========================
 
