@@ -110,3 +110,11 @@ export const SPEND_MARKER_LEFT_ALIGN_THRESHOLD = 15;
 export const SPEND_RATIO_BAR_LABEL = "Gasto sobre ingresos";
 
 export const CASH_FLOW_SUMMARY_LABEL = "Resumen de movimientos";
+
+/** Zero totals used when the KPI info could not be loaded. */
+export const EMPTY_TRANSACTIONS_INFO: TransactionsInfo = {
+	totalIncome: 0,
+	totalExpenses: 0,
+	netFlow: 0,
+	comparison: null,
+};
