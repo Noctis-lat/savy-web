@@ -1,12 +1,15 @@
 import { ArrowDown, ArrowUp, type LucideIcon } from "lucide-react";
 import type React from "react";
 import { GlassCard } from "@/components/design-system/patterns/glass-card";
+import { getDeltaTone } from "@/utils/ui/getDeltaTone";
 import { merge } from "@/utils/ui/mergeStyles";
 
 type KpiCardProps = {
 	label: string;
 	value: string | number;
 	delta?: number | null;
+	/** Whether a positive delta is good news. Only affects color; arrow and sign follow the delta. */
+	deltaPolarity?: DeltaPolarity;
 	icon?: LucideIcon;
 	currency?: string;
 	className?: string;
@@ -16,6 +19,7 @@ export const KpiCard = ({
 	label,
 	value,
 	delta,
+	deltaPolarity = "positive-is-good",
 	icon: Icon,
 	currency,
 	className,
@@ -23,6 +27,7 @@ export const KpiCard = ({
 	const hasDelta = delta != null && Number.isFinite(delta);
 	const isPositive = hasDelta && delta > 0;
 	const isNegative = hasDelta && delta < 0;
+	const deltaTone = hasDelta ? getDeltaTone(delta, deltaPolarity) : "neutral";
 
 	return (
 		<GlassCard
@@ -46,9 +51,9 @@ export const KpiCard = ({
 				<div
 					className={merge(
 						"mt-3 flex items-center gap-1 text-sm font-medium",
-						isPositive && "text-primary",
-						isNegative && "text-destructive",
-						!isPositive && !isNegative && "text-muted-foreground",
+						deltaTone === "good" && "text-primary",
+						deltaTone === "bad" && "text-destructive",
+						deltaTone === "neutral" && "text-muted-foreground",
 					)}
 				>
 					{isPositive && <ArrowUp className="size-4" />}

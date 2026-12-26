@@ -32,5 +32,11 @@ type StatusCalloutContent = {
 	description: string;
 };
 
+/** Whether a positive delta is good news (income) or bad news (expenses). */
+type DeltaPolarity = "positive-is-good" | "positive-is-bad";
+
+/** Semantic tone of a delta once its polarity is applied. */
+type DeltaTone = "good" | "bad" | "neutral";
+
 /** Visual tone of a DangerZone row. */
 type DangerZoneTone = "neutral" | "primary" | "destructive";

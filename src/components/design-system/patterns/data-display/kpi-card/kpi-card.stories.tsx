@@ -78,3 +78,33 @@ export const WithIcon: Story = {
 		</GlassBackground>
 	),
 };
+
+export const ExpenseIncrease: Story = {
+	args: {
+		className: "w-72",
+		label: "Gastos",
+		value: "$8,240.00",
+		delta: 12.5,
+		deltaPolarity: "positive-is-bad",
+	},
+	render: (args) => (
+		<GlassBackground>
+			<KpiCard {...args} />
+		</GlassBackground>
+	),
+};
+
+export const ExpenseDecrease: Story = {
+	args: {
+		className: "w-72",
+		label: "Gastos",
+		value: "$6,120.00",
+		delta: -8.3,
+		deltaPolarity: "positive-is-bad",
+	},
+	render: (args) => (
+		<GlassBackground>
+			<KpiCard {...args} />
+		</GlassBackground>
+	),
+};
