@@ -1,6 +1,5 @@
 import type React from "react";
 import { Link, useLocation } from "react-router";
-import { ROUTES } from "@/app/router/routes";
 import {
 	SidebarGroup,
 	SidebarGroupLabel,
@@ -10,16 +9,12 @@ import {
 	useSidebar,
 } from "@/components/ui/sidebar";
 import { menuItems } from "@/content/app/menuItems";
+import { isMenuItemActive } from "@/utils/ui/isMenuItemActive";
 import { merge } from "@/utils/ui/mergeStyles";
 
 export const SidebarNavigation = (): React.ReactElement => {
 	const { pathname } = useLocation();
 	const { isMobile, setOpenMobile } = useSidebar();
-
-	const isActive = (path: string): boolean => {
-		if (path === ROUTES.APP.ROOT) return pathname === path;
-		return pathname.startsWith(path);
-	};
 
 	return (
 		<>
@@ -29,7 +24,7 @@ export const SidebarNavigation = (): React.ReactElement => {
 					<SidebarMenu>
 						{group.children.map((item) => {
 							const Icon = item.icon;
-							const active = isActive(item.href);
+							const active = isMenuItemActive(pathname, item);
 
 							return (
 								<SidebarMenuItem key={item.label}>
