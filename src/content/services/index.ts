@@ -7,6 +7,7 @@ export { categoryKeys } from "./categories";
 export { creditCardKeys } from "./credit-cards";
 export { dashboardKeys } from "./dashboard";
 export { incomeSourceKeys } from "./income-sources";
+export { installmentPlanKeys } from "./installment-plans";
 export { loanKeys } from "./loans";
 export { profileKeys } from "./profile";
 export { recurringExpenseKeys } from "./recurring-expenses";
