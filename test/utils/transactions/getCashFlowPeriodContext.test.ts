@@ -87,7 +87,7 @@ describe("getCashFlowPeriodContext", () => {
 			expect(getCashFlowPeriodContext({ period: "week", comparison, now: NOW })).toEqual({
 				period: "week",
 				periodLabel: "Últimos 7 días",
-				rangeLabel: "19–26 dic",
+				rangeLabel: "20–26 dic",
 				comparisonLabel: "vs 12–19 dic",
 				previousLabel: "12–19 dic",
 			});
@@ -102,7 +102,7 @@ describe("getCashFlowPeriodContext", () => {
 			expect(getCashFlowPeriodContext({ period: "quarter", comparison, now: NOW })).toEqual({
 				period: "quarter",
 				periodLabel: "Últimos 3 meses",
-				rangeLabel: "27 sep – 26 dic",
+				rangeLabel: "28 sep – 26 dic",
 				comparisonLabel: "vs 29 jun – 27 sep",
 				previousLabel: "29 jun – 27 sep",
 			});
@@ -114,7 +114,7 @@ describe("getCashFlowPeriodContext", () => {
 			expect(context).toEqual({
 				period: "semester",
 				periodLabel: "Últimos 6 meses",
-				rangeLabel: "29 jun – 26 dic",
+				rangeLabel: "30 jun – 26 dic",
 			});
 		});
 
@@ -124,7 +124,7 @@ describe("getCashFlowPeriodContext", () => {
 			expect(context).toEqual({
 				period: "year",
 				periodLabel: "Últimos 12 meses",
-				rangeLabel: "26 dic 2025 – 26 dic 2026",
+				rangeLabel: "27 dic 2025 – 26 dic 2026",
 			});
 		});
 	});
@@ -156,7 +156,7 @@ describe("getCashFlowPeriodContext", () => {
 			expect(context).toEqual({
 				period: "week",
 				periodLabel: "Últimos 7 días",
-				rangeLabel: "19–26 dic",
+				rangeLabel: "20–26 dic",
 			});
 		});
 	});

@@ -1,4 +1,4 @@
-import { endOfMonth, format, startOfMonth, subDays, subMonths } from "date-fns";
+import { endOfMonth, format, startOfDay, startOfMonth, subDays, subMonths } from "date-fns";
 import { es } from "date-fns/locale";
 import {
 	ALL_TIME_RANGE_LABEL,
@@ -18,8 +18,9 @@ type GetCashFlowRangeLabelInput = {
 };
 
 /**
- * Describes the current KPI range, mirroring the API period semantics:
- * `period` overrides from/to; rolling presets end now.
+ * Describes the current KPI range, mirroring the API period semantics in local time:
+ * `period` overrides from/to; `day` and `month` end now; `other_month` is the whole
+ * previous calendar month; rolling presets span N calendar days, today included.
  */
 export const getCashFlowRangeLabel = ({
 	period,
@@ -40,7 +41,9 @@ export const getCashFlowRangeLabel = ({
 	}
 
 	const rollingDays = period ? CASH_FLOW_ROLLING_PERIOD_DAYS[period] : undefined;
-	if (rollingDays !== undefined) return formatCompactDateRange(subDays(now, rollingDays), now);
+	if (rollingDays !== undefined) {
+		return formatCompactDateRange(startOfDay(subDays(now, rollingDays - 1)), now);
+	}
 
 	const fromDate = parseFilterDate(from);
 	const toDate = parseFilterDate(to);
