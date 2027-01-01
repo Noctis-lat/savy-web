@@ -19,7 +19,6 @@ export const CreateTransactionSubmit = ({
 	const onSubmit = (transactionData: CreateTransactionFormValues): void => {
 		createTransaction(transactionData, {
 			onSuccess: () => {
-				createTransactionForm.reset();
 				onSuccess?.();
 			},
 		});
