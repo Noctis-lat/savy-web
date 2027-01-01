@@ -9,6 +9,7 @@ import {
 	type CreateTransactionFormValues,
 	createTransactionSchema,
 } from "@/schemas/transactions/createTransactionSchema";
+import { buildCreateTransactionDefaultValues } from "@/utils/transactions/buildCreateTransactionDefaultValues";
 import { CreateTransactionForm } from "./components/create-transaction-form";
 import { CreateTransactionSubmit } from "./components/create-transaction-submit";
 
@@ -30,29 +31,16 @@ export const CreateTransaction = ({
 }: CreateTransactionProps): React.ReactElement => {
 	const [open, setOpen] = useState<boolean>(false);
 
-	const today = new Date();
-
-	const CREATE_TRANSACTION_DEFAULT_VALUES: CreateTransactionFormValues = {
-		accountId: accountId || "",
-		type: "EXPENSE",
-		amount: 0,
-		destinationAccountId: undefined,
-		categoryId: undefined,
-		description: undefined,
-		note: undefined,
-		date: today.toISOString().split("T")[0], // Format as YYYY-MM-DD
-	};
-
 	const createTransactionForm = useForm<CreateTransactionFormValues>({
 		resolver: zodResolver(createTransactionSchema),
 		mode: "onChange",
-		defaultValues: CREATE_TRANSACTION_DEFAULT_VALUES,
+		defaultValues: buildCreateTransactionDefaultValues(accountId),
 	});
 
 	const handleOpenChange = (next: boolean): void => {
 		setOpen(next);
 		if (!next) {
-			createTransactionForm.reset(CREATE_TRANSACTION_DEFAULT_VALUES);
+			createTransactionForm.reset(buildCreateTransactionDefaultValues(accountId));
 		}
 	};
 
