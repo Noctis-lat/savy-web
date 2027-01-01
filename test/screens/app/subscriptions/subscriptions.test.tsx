@@ -4,11 +4,10 @@ import { useQuerySubscriptions } from "@/hooks/subscriptions/useQuerySubscriptio
 import { Subscriptions } from "@/screens/app/subscriptions";
 
 vi.mock("@/hooks/subscriptions/useQuerySubscriptions", () => ({ useQuerySubscriptions: vi.fn() }));
-vi.mock("@/components/subscriptions/create-subscription", () => ({
-	CreateSubscription: () => <button type="button">Nueva suscripción</button>,
-}));
-vi.mock("@/screens/app/subscriptions/components/subscriptions-kpis", () => ({
-	SubscriptionsKpis: () => <div>subscriptions-kpis</div>,
+vi.mock("@/screens/app/fixed-payments/components/fixed-payments-type-summary", () => ({
+	FixedPaymentsTypeSummary: ({ type }: { type: RecurringExpenseType }) => (
+		<div>fixed-payments-summary-{type}</div>
+	),
 }));
 vi.mock("@/screens/app/subscriptions/components/subscriptions-filters", () => ({
 	SubscriptionsFilters: () => <div>subscriptions-filters</div>,
@@ -45,7 +44,6 @@ describe("Subscriptions screen", () => {
 		const { container } = render(<Subscriptions />);
 
 		expect(container.querySelector('[data-slot="skeleton"]')).toBeInTheDocument();
-		expect(screen.queryByRole("button", { name: "Nueva suscripción" })).not.toBeInTheDocument();
 	});
 
 	it("renders the empty state when there is no info", () => {
@@ -56,13 +54,13 @@ describe("Subscriptions screen", () => {
 		expect(screen.getByText("Sin suscripciones para mostrar")).toBeInTheDocument();
 	});
 
-	it("renders the create action and content without its own breadcrumbs", () => {
+	it("renders the type summary and content without its own create action or breadcrumbs", () => {
 		mockQuerySubscriptions({ subscriptionsInfo: INFO_FIXTURE, total: 3 });
 
 		render(<Subscriptions />);
 
-		expect(screen.getByRole("button", { name: "Nueva suscripción" })).toBeInTheDocument();
-		expect(screen.getByText("subscriptions-kpis")).toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: "Nueva suscripción" })).not.toBeInTheDocument();
+		expect(screen.getByText("fixed-payments-summary-SUBSCRIPTION")).toBeInTheDocument();
 		expect(screen.getByText("subscriptions-filters")).toBeInTheDocument();
 		expect(screen.getByText("subscriptions-list")).toBeInTheDocument();
 		expect(screen.queryByText("Inicio")).not.toBeInTheDocument();

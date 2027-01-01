@@ -1,14 +1,13 @@
 import type React from "react";
 import { Empty } from "@/components/design-system/patterns/feedback/empty";
-import { CreateSubscription } from "@/components/subscriptions/create-subscription";
 import { useQuerySubscriptions } from "@/hooks/subscriptions/useQuerySubscriptions";
+import { FixedPaymentsTypeSummary } from "@/screens/app/fixed-payments/components/fixed-payments-type-summary";
 import { SubscriptionsFilters } from "./components/subscriptions-filters";
-import { SubscriptionsKpis } from "./components/subscriptions-kpis";
 import { SubscriptionsList } from "./components/subscriptions-list";
 import { SubscriptionsSkeleton } from "./components/subscriptions-skeleton";
 
 export const Subscriptions = (): React.ReactElement => {
-	const { subscriptionsInfo, total, isLoading } = useQuerySubscriptions();
+	const { subscriptionsInfo, isLoading } = useQuerySubscriptions();
 
 	if (isLoading) {
 		return <SubscriptionsSkeleton />;
@@ -24,14 +23,8 @@ export const Subscriptions = (): React.ReactElement => {
 	}
 
 	return (
-		<div className="flex flex-col gap-6 py-4">
-			<div className="flex justify-end">
-				<CreateSubscription mode="button" />
-			</div>
-			<SubscriptionsKpis
-				info={subscriptionsInfo}
-				total={total}
-			/>
+		<div className="flex flex-col gap-5 pt-3">
+			<FixedPaymentsTypeSummary type="SUBSCRIPTION" />
 			<SubscriptionsFilters />
 			<SubscriptionsList />
 		</div>

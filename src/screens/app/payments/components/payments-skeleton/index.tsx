@@ -1,8 +1,8 @@
 import type React from "react";
 import { GlassCard } from "@/components/design-system/patterns/glass-card";
+import { FixedPaymentsSummarySkeleton } from "@/components/payments/fixed-payments-summary-skeleton";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const KPI_SKELETONS = ["kpi-skel-1", "kpi-skel-2"] as const;
 const ROW_SKELETONS = [
 	"row-skel-1",
 	"row-skel-2",
@@ -13,39 +13,13 @@ const ROW_SKELETONS = [
 
 export const PaymentsSkeleton = (): React.ReactElement => {
 	return (
-		<div className="flex flex-col gap-6 py-4">
-			{/* Create action */}
-			<div className="flex justify-end">
-				<Skeleton className="h-9 w-52 rounded-md" />
-			</div>
-
-			{/* KPIs */}
-			<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-				{KPI_SKELETONS.map((key) => (
-					<GlassCard
-						key={key}
-						className="p-5"
-					>
-						<div className="flex items-center justify-between gap-3">
-							<div className="flex flex-col gap-1">
-								<Skeleton className="h-4 w-20" />
-								<Skeleton className="h-8 w-28" />
-							</div>
-							<Skeleton className="size-10 rounded-full" />
-						</div>
-					</GlassCard>
-				))}
-			</div>
+		<div className="flex flex-col gap-5 pt-3">
+			<FixedPaymentsSummarySkeleton />
 
 			{/* Filters */}
-			<div className="flex items-center justify-between gap-3">
-				<Skeleton className="h-9 w-full max-w-sm rounded-md" />
-				<div className="flex items-center gap-2">
-					<Skeleton className="h-9 w-28 rounded-md" />
-					<Skeleton className="h-9 w-40 rounded-md" />
-					<Skeleton className="h-9 w-40 rounded-md" />
-					<Skeleton className="size-9 rounded-md" />
-				</div>
+			<div className="flex items-center gap-2">
+				<Skeleton className="h-9 flex-1 rounded-md sm:max-w-sm" />
+				<Skeleton className="size-9 rounded-md" />
 			</div>
 
 			{/* List */}

@@ -1,9 +1,19 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ROUTES } from "@/app/router/routes";
 import { FixedPayments } from "@/screens/app/fixed-payments";
+
+vi.mock("@/components/subscriptions/create-subscription", () => ({
+	CreateSubscription: () => <button type="button">Nueva suscripción</button>,
+}));
+vi.mock("@/components/bills/create-bill", () => ({
+	CreateBill: () => <button type="button">Nuevo servicio</button>,
+}));
+vi.mock("@/components/payments/create-payment", () => ({
+	CreatePayment: () => <button type="button">Nuevo gasto recurrente</button>,
+}));
 
 const renderFixedPayments = (initialPath: string): void => {
 	const router = createMemoryRouter(
@@ -58,5 +68,16 @@ describe("FixedPayments layout", () => {
 			"aria-selected",
 			"true",
 		);
+	});
+
+	it.each([
+		[ROUTES.APP.SUBSCRIPTIONS.ROOT, "Nueva suscripción"],
+		[ROUTES.APP.BILLS.ROOT, "Nuevo servicio"],
+		[ROUTES.APP.PAYMENTS.ROOT, "Nuevo gasto recurrente"],
+	])("shows the create action of %s on the tabs row", async (path, actionLabel) => {
+		renderFixedPayments(path);
+
+		expect(await screen.findByRole("button", { name: actionLabel })).toBeInTheDocument();
+		expect(screen.getAllByRole("button", { name: /^Nuev/ })).toHaveLength(1);
 	});
 });
