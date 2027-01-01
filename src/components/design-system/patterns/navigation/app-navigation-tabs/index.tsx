@@ -16,6 +16,8 @@ type AppNavigationTabsProps = {
 	className?: string;
 	tabListClassname?: string;
 	variant?: "default" | "line";
+	/** Context action rendered on the same row, right-aligned (e.g. a create button). */
+	action?: React.ReactNode;
 };
 
 export const AppNavigationTabs = ({
@@ -24,6 +26,7 @@ export const AppNavigationTabs = ({
 	className,
 	tabListClassname,
 	variant = "default",
+	action,
 }: AppNavigationTabsProps): React.ReactElement => {
 	const navigate = useNavigate();
 	const location = useLocation();
@@ -38,36 +41,47 @@ export const AppNavigationTabs = ({
 		navigate(value);
 	};
 
+	const tabList = (
+		<TabsList
+			className={merge("bg-gray-100", tabListClassname)}
+			variant={variant}
+		>
+			{config.map((tab) => {
+				const Icon = tab.icon;
+
+				return (
+					<TabsTrigger
+						key={tab.value}
+						value={tab.value}
+						className={merge(
+							"data-[state=active]:text-primary",
+							variant === "line" &&
+								"text-sm text-gray-400 data-[state=active]:shadow-none pb-5 after:bg-primary!",
+						)}
+					>
+						{Icon && <Icon />}
+
+						<span>{tab.label}</span>
+					</TabsTrigger>
+				);
+			})}
+		</TabsList>
+	);
+
 	return (
 		<Tabs
 			value={activeValue}
 			onValueChange={handleTabChange}
 			className={className}
 		>
-			<TabsList
-				className={merge("bg-gray-100", tabListClassname)}
-				variant={variant}
-			>
-				{config.map((tab) => {
-					const Icon = tab.icon;
-
-					return (
-						<TabsTrigger
-							key={tab.value}
-							value={tab.value}
-							className={merge(
-								"data-[state=active]:text-emerald-700",
-								variant === "line" &&
-									"text-sm text-gray-400 data-[state=active]:shadow-none pb-5 after:bg-emerald-600!",
-							)}
-						>
-							{Icon && <Icon />}
-
-							<span>{tab.label}</span>
-						</TabsTrigger>
-					);
-				})}
-			</TabsList>
+			{action ? (
+				<div className="flex flex-wrap items-center justify-between gap-3">
+					<div className="min-w-0 max-w-full overflow-x-auto">{tabList}</div>
+					<div className="shrink-0">{action}</div>
+				</div>
+			) : (
+				tabList
+			)}
 
 			<Outlet />
 		</Tabs>
