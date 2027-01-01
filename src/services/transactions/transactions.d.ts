@@ -15,6 +15,17 @@ type Transaction = {
 	description: string | undefined;
 	note: string | undefined;
 	date: string;
+	/** Card statement the movement belongs to, for credit card movements. */
+	statementId: string | null;
+	/** Null for regular movements. */
+	commissionType: CommissionType | null;
+	installmentPlanId: string | null;
+	installmentNumber: number | null;
+	installmentInterest: number | null;
+	installmentIva: number | null;
+	refundedPlanId: string | null;
+	/** Returned by the API but not documented in Swagger. */
+	parentTransactionId: string | null;
 	createdAt: string;
 	updatedAt: string;
 };
@@ -99,6 +110,11 @@ type CreateTransactionPayload = {
 	description?: string;
 	note?: string;
 	date?: string;
+	/** Installment months (1–36) to finance a credit card purchase. */
+	msiMonths?: number;
+	msiType?: InstallmentPlanType;
+	/** Annual decimal rate. Required (> 0) for MSCI, ignored for MSI. */
+	msiRate?: number;
 };
 
 type UpdateTransactionPayload = {

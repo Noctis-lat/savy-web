@@ -46,4 +46,11 @@ export const creditCardService: CreditCardService = {
 		);
 		return unwrap<CreditCard>(response);
 	},
+
+	getCreditLimitHistory: async (id: string): Promise<CreditLimitChange[]> => {
+		const response = await httpClient.get<APIResponse<CreditLimitChange[]>>(
+			`/credit-cards/${id}/credit-limit-history`,
+		);
+		return unwrap<CreditLimitChange[]>(response);
+	},
 };

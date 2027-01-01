@@ -50,8 +50,9 @@ type BankCreditCardRaw = {
 };
 
 // CreditCard as returned by /banks/:id/credit-cards: the endpoint does not
-// return billing-cycle dates, the payment account, nor the computed paymentAccount
-// object, so they are excluded instead of faked.
+// return billing-cycle dates, the payment account, the computed paymentAccount
+// object, the card settings, nor the debt/credit balance split, so they are
+// excluded instead of faked.
 type BankCreditCard = Omit<
 	CreditCard,
 	| "currentCycleCutDate"
@@ -59,6 +60,14 @@ type BankCreditCard = Omit<
 	| "paymentAccountId"
 	| "paymentAccount"
 	| "nextPaymentDueDate"
+	| "cashAdvanceFeeRate"
+	| "annualFee"
+	| "annualFeeMonth"
+	| "lateFee"
+	| "autoPayOffPlans"
+	| "partialPngiInterestMode"
+	| "debt"
+	| "creditBalance"
 >;
 
 type BankLoan = {
