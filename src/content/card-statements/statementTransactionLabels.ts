@@ -45,6 +45,7 @@ export const COMMISSION_TYPE_LABELS: Record<CommissionType, string> = {
 	ANNUAL_FEE: "Anualidad",
 	LATE_PAYMENT: "Pago tardío",
 	CASH_ADVANCE: "Disposición de efectivo",
+	INTEREST_CHARGE: "Intereses",
 };
 
 export const INSTALLMENT_PLAN_TYPE_LABELS: Record<InstallmentPlanType, string> = {

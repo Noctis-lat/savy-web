@@ -8,7 +8,6 @@ import {
 	INSTALLMENT_STATUS_LABELS,
 } from "@/content/card-statements/statementTransactionLabels";
 import { getBudgetPercentage } from "@/utils/budgets/getBudgetPercentage";
-import { decimalStringToCents } from "@/utils/formatters/decimalStringToCents";
 import { formatCurrency } from "@/utils/formatters/formatCurrency";
 
 type StatementInstallmentRowProps = {
@@ -23,7 +22,6 @@ export const StatementInstallmentRow = ({
 	if (!installment) return null;
 
 	const title = installment.purchase.description ?? "Compra a meses";
-	const interestCents = decimalStringToCents(installment.interestAmount);
 	const planPercentage = Math.round(
 		getBudgetPercentage(installment.paidInstallments, installment.totalInstallments),
 	);
@@ -56,7 +54,7 @@ export const StatementInstallmentRow = ({
 
 				<div className="flex shrink-0 flex-col items-end gap-0.5">
 					<span className="text-sm font-semibold text-foreground tabular-nums">
-						{formatCurrency(decimalStringToCents(installment.monthlyAmount))}
+						{formatCurrency(installment.monthlyAmount)}
 					</span>
 					<span className="text-xs text-muted-foreground">mensual</span>
 				</div>
@@ -73,11 +71,11 @@ export const StatementInstallmentRow = ({
 					{installment.paidInstallments} de {installment.totalInstallments} pagadas
 				</span>
 				<Dot aria-hidden="true" />
-				<span>Restan {formatCurrency(decimalStringToCents(installment.remainingAmount))}</span>
-				{interestCents > 0 && (
+				<span>Restan {formatCurrency(installment.remainingAmount)}</span>
+				{installment.interestAmount > 0 && (
 					<>
 						<Dot aria-hidden="true" />
-						<span>Intereses {formatCurrency(interestCents)}</span>
+						<span>Intereses {formatCurrency(installment.interestAmount)}</span>
 					</>
 				)}
 			</div>
