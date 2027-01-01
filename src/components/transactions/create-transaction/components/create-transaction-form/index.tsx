@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import type React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { CreateCategory } from "@/components/categories/create-category";
 import { FormAsyncSelect } from "@/components/design-system/patterns/forms/form-async-select";
@@ -17,6 +17,7 @@ import type { CreateTransactionFormValues } from "@/schemas/transactions/createT
 import { formatAccountOptions } from "@/utils/accounts/formatAccountOptions";
 import { formatCategoryOptions } from "@/utils/categories/formatCategoryOptions";
 import { formatCurrency } from "@/utils/formatters/formatCurrency";
+import { getTransactionCategoryType } from "@/utils/transactions/getTransactionCategoryType";
 
 type CreateTransactionFormProps = {
 	preselectedAccountId?: string;
@@ -42,10 +43,12 @@ export const CreateTransactionForm = ({
 	const selectedType = useWatch({ control, name: "type" });
 	const selectedAccountId = useWatch({ control, name: "accountId" });
 
-	const categoryType = selectedType === "INCOME" ? "INCOME" : "EXPENSE";
+	const categoryType = getTransactionCategoryType(selectedType);
 	const { categories, isLoading: isLoadingCategories } = useQueryCategories(
 		selectedType === "TRANSFER" ? undefined : categoryType,
 	);
+
+	const previousCategoryTypeRef = useRef<CategoryType>(categoryType);
 
 	const showDestinationAccount = selectedType === "TRANSFER" || selectedType === "PAYMENT";
 
@@ -60,6 +63,12 @@ export const CreateTransactionForm = ({
 			setValue("categoryId", undefined);
 		}
 	}, [selectedType, setValue]);
+
+	useEffect(() => {
+		if (previousCategoryTypeRef.current === categoryType) return;
+		previousCategoryTypeRef.current = categoryType;
+		setValue("categoryId", undefined);
+	}, [categoryType, setValue]);
 
 	const accountOptions = formatAccountOptions(accounts ?? []);
 	const destinationAccountOptions = formatAccountOptions(accounts ?? [], selectedAccountId);
