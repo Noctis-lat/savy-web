@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { serviceKeys } from "@/content/services";
 import { serviceService } from "@/services/services";
 import { apiErrorToast } from "@/utils/errors/apiErrorToast";
+import { refreshPaymentsQueries } from "@/utils/payments/refreshPaymentsQueries";
 
 export const useCreateService = () => {
 	const queryClient = useQueryClient();
@@ -9,7 +9,7 @@ export const useCreateService = () => {
 	return useMutation({
 		mutationFn: (payload: CreateServicePayload) => serviceService.createService(payload),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: [serviceKeys.services] });
+			void refreshPaymentsQueries(queryClient);
 		},
 		onError: (error: unknown) => {
 			apiErrorToast(error, "Error al crear el servicio");

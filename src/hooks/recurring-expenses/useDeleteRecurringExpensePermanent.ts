@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { recurringExpenseKeys } from "@/content/services";
 import { recurringExpenseService } from "@/services/recurring-expenses";
 import { apiErrorToast } from "@/utils/errors/apiErrorToast";
+import { refreshPaymentsQueries } from "@/utils/payments/refreshPaymentsQueries";
 
 export const useDeleteRecurringExpensePermanent = () => {
 	const queryClient = useQueryClient();
@@ -9,7 +9,7 @@ export const useDeleteRecurringExpensePermanent = () => {
 	return useMutation({
 		mutationFn: (id: string) => recurringExpenseService.deleteRecurringExpensePermanent(id),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: [recurringExpenseKeys.recurringExpenses] });
+			void refreshPaymentsQueries(queryClient);
 		},
 		onError: (error: unknown) => {
 			apiErrorToast(error, "Error al eliminar permanentemente el gasto recurrente");
