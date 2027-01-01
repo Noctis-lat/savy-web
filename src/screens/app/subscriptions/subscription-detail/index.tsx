@@ -35,7 +35,7 @@ export const SubscriptionDetail = (): React.ReactElement => {
 			backRoute={ROUTES.APP.SUBSCRIPTIONS.ROOT}
 			breadcrumbsConfig={[
 				{ label: "Inicio", href: ROUTES.APP.ROOT },
-				{ label: "Suscripciones", href: ROUTES.APP.SUBSCRIPTIONS.ROOT },
+				{ label: "Pagos fijos", href: ROUTES.APP.SUBSCRIPTIONS.ROOT },
 				{ label: subscription.name },
 			]}
 			action={<EditSubscription recurringExpense={subscription} />}
