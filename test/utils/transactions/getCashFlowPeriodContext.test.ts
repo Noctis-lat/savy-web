@@ -3,9 +3,10 @@ import { getCashFlowPeriodContext } from "@/utils/transactions/getCashFlowPeriod
 
 const NOW = new Date(2026, 11, 26, 10, 40);
 
-const buildComparison = (from: Date, to: Date): TransactionsInfoComparison => ({
-	from: from.toISOString(),
-	to: to.toISOString(),
+// The API sends inclusive calendar-day bounds: first day 00:00Z, last day 23:59:59.999Z.
+const buildComparison = (firstDay: string, lastDay: string): TransactionsInfoComparison => ({
+	from: `${firstDay}T00:00:00.000Z`,
+	to: `${lastDay}T23:59:59.999Z`,
 	totalIncome: 1000,
 	totalExpenses: 500,
 	netFlow: 500,
@@ -15,7 +16,7 @@ const buildComparison = (from: Date, to: Date): TransactionsInfoComparison => ({
 describe("getCashFlowPeriodContext", () => {
 	describe("day", () => {
 		it("labels today until the current time and compares against yesterday", () => {
-			const comparison = buildComparison(new Date(2026, 11, 25), new Date(2026, 11, 25, 10, 40));
+			const comparison = buildComparison("2026-12-25", "2026-12-25");
 
 			expect(getCashFlowPeriodContext({ period: "day", comparison, now: NOW })).toEqual({
 				period: "day",
@@ -39,7 +40,7 @@ describe("getCashFlowPeriodContext", () => {
 
 	describe("month", () => {
 		it("labels the month to date and explains the same-progress comparison", () => {
-			const comparison = buildComparison(new Date(2026, 10, 1), new Date(2026, 10, 26, 10, 40));
+			const comparison = buildComparison("2026-11-01", "2026-11-26");
 
 			expect(getCashFlowPeriodContext({ period: "month", comparison, now: NOW })).toEqual({
 				period: "month",
@@ -62,10 +63,7 @@ describe("getCashFlowPeriodContext", () => {
 
 	describe("other_month", () => {
 		it("labels the full previous month and compares against the full month before", () => {
-			const comparison = buildComparison(
-				new Date(2026, 9, 1),
-				new Date(2026, 9, 31, 23, 59, 59, 999),
-			);
+			const comparison = buildComparison("2026-10-01", "2026-10-31");
 
 			expect(getCashFlowPeriodContext({ period: "other_month", comparison, now: NOW })).toEqual({
 				period: "other_month",
@@ -79,32 +77,26 @@ describe("getCashFlowPeriodContext", () => {
 
 	describe("rolling windows", () => {
 		it("labels the last 7 days and the window right before", () => {
-			const comparison = buildComparison(
-				new Date(2026, 11, 12, 10, 40),
-				new Date(2026, 11, 19, 10, 40),
-			);
+			const comparison = buildComparison("2026-12-13", "2026-12-19");
 
 			expect(getCashFlowPeriodContext({ period: "week", comparison, now: NOW })).toEqual({
 				period: "week",
 				periodLabel: "Últimos 7 días",
-				rangeLabel: "19–26 dic",
-				comparisonLabel: "vs 12–19 dic",
-				previousLabel: "12–19 dic",
+				rangeLabel: "20–26 dic",
+				comparisonLabel: "vs 13–19 dic",
+				previousLabel: "13–19 dic",
 			});
 		});
 
 		it("labels the last 3 months", () => {
-			const comparison = buildComparison(
-				new Date(2026, 5, 29, 10, 40),
-				new Date(2026, 8, 27, 10, 40),
-			);
+			const comparison = buildComparison("2026-06-30", "2026-09-27");
 
 			expect(getCashFlowPeriodContext({ period: "quarter", comparison, now: NOW })).toEqual({
 				period: "quarter",
 				periodLabel: "Últimos 3 meses",
-				rangeLabel: "27 sep – 26 dic",
-				comparisonLabel: "vs 29 jun – 27 sep",
-				previousLabel: "29 jun – 27 sep",
+				rangeLabel: "28 sep – 26 dic",
+				comparisonLabel: "vs 30 jun – 27 sep",
+				previousLabel: "30 jun – 27 sep",
 			});
 		});
 
@@ -114,7 +106,7 @@ describe("getCashFlowPeriodContext", () => {
 			expect(context).toEqual({
 				period: "semester",
 				periodLabel: "Últimos 6 meses",
-				rangeLabel: "29 jun – 26 dic",
+				rangeLabel: "30 jun – 26 dic",
 			});
 		});
 
@@ -124,15 +116,14 @@ describe("getCashFlowPeriodContext", () => {
 			expect(context).toEqual({
 				period: "year",
 				periodLabel: "Últimos 12 meses",
-				rangeLabel: "26 dic 2025 – 26 dic 2026",
+				rangeLabel: "27 dic 2025 – 26 dic 2026",
 			});
 		});
 	});
 
 	describe("custom", () => {
 		it("labels the selected range and the same-length window before it", () => {
-			// The previous window ends exactly where the current one starts (exclusive end).
-			const comparison = buildComparison(new Date(2026, 10, 16), new Date(2026, 11, 1));
+			const comparison = buildComparison("2026-11-16", "2026-11-30");
 
 			expect(
 				getCashFlowPeriodContext({ from: "2026-12-01", to: "2026-12-15", comparison, now: NOW }),
@@ -156,7 +147,7 @@ describe("getCashFlowPeriodContext", () => {
 			expect(context).toEqual({
 				period: "week",
 				periodLabel: "Últimos 7 días",
-				rangeLabel: "19–26 dic",
+				rangeLabel: "20–26 dic",
 			});
 		});
 	});

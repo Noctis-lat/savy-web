@@ -9,7 +9,7 @@ export const CASH_FLOW_PERIOD_LABELS: Record<NonNullable<PeriodType>, string> = 
 	year: "Últimos 12 meses",
 };
 
-/** Rolling window length (days back from now) for the rolling presets. */
+/** Calendar-day count of each rolling preset, today included. */
 export const CASH_FLOW_ROLLING_PERIOD_DAYS: Partial<Record<NonNullable<PeriodType>, number>> = {
 	week: 7,
 	quarter: 90,

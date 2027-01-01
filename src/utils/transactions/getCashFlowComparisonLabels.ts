@@ -7,13 +7,13 @@ import {
 	FULL_MONTH_SUFFIX,
 } from "@/content/transactions/cashFlowContent";
 import { formatCompactDateRange } from "@/utils/formatters/formatCompactDateRange";
+import { parseCalendarDay } from "@/utils/transactions/parseCalendarDay";
 
 type CashFlowComparisonLabels = Pick<CashFlowPeriodContext, "comparisonLabel" | "previousLabel">;
 
 /**
- * Labels the previous range returned by the API.
- * `comparison.to` is treated as an exclusive end (rolling and custom windows end
- * exactly where the current one starts), so the displayed end is 1 ms earlier.
+ * Labels the previous range returned by the API. Both bounds are inclusive
+ * calendar days (`from` = first day 00:00Z, `to` = last day 23:59:59.999Z).
  */
 export const getCashFlowComparisonLabels = (
 	period: PeriodType,
@@ -23,7 +23,7 @@ export const getCashFlowComparisonLabels = (
 		return { comparisonLabel: DAY_COMPARISON_LABEL, previousLabel: DAY_PREVIOUS_LABEL };
 	}
 
-	const previousStart = new Date(comparison.from);
+	const previousStart = parseCalendarDay(comparison.from);
 	const shortMonth = format(previousStart, "MMM", { locale: es }).replace(/\.$/, "");
 
 	if (period === "other_month") {
@@ -34,9 +34,7 @@ export const getCashFlowComparisonLabels = (
 		};
 	}
 
-	const exclusiveEnd = new Date(comparison.to);
-	const previousEnd = new Date(Math.max(previousStart.getTime(), exclusiveEnd.getTime() - 1));
-	const previousRange = formatCompactDateRange(previousStart, previousEnd);
+	const previousRange = formatCompactDateRange(previousStart, parseCalendarDay(comparison.to));
 
 	return {
 		comparisonLabel: `${COMPARISON_PREFIX} ${previousRange}`,
