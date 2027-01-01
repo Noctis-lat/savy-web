@@ -11,6 +11,8 @@ export const useUpdateCreditCard = () => {
 			creditCardService.updateCreditCard(id, payload),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: [creditCardKeys.creditCards] });
+			queryClient.invalidateQueries({ queryKey: [creditCardKeys.creditCard] });
+			queryClient.invalidateQueries({ queryKey: [creditCardKeys.creditLimitHistory] });
 			queryClient.invalidateQueries({ queryKey: [accountKeys.accounts] });
 			queryClient.invalidateQueries({ queryKey: [bankKeys.bankCreditCards] });
 			queryClient.invalidateQueries({ queryKey: [bankKeys.bankLoans] });
