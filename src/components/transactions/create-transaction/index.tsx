@@ -9,6 +9,7 @@ import {
 	type CreateTransactionFormValues,
 	createTransactionSchema,
 } from "@/schemas/transactions/createTransactionSchema";
+import { buildCreateTransactionDefaultValues } from "@/utils/transactions/buildCreateTransactionDefaultValues";
 import { CreateTransactionForm } from "./components/create-transaction-form";
 import { CreateTransactionSubmit } from "./components/create-transaction-submit";
 
@@ -30,30 +31,16 @@ export const CreateTransaction = ({
 }: CreateTransactionProps): React.ReactElement => {
 	const [open, setOpen] = useState<boolean>(false);
 
-	const today = new Date();
-
-	const CREATE_TRANSACTION_DEFAULT_VALUES: CreateTransactionFormValues = {
-		accountId: accountId || "",
-		type: "EXPENSE",
-		amount: 0,
-		destinationAccountId: undefined,
-		categoryId: undefined,
-		description: undefined,
-		note: undefined,
-		date: today.toISOString().split("T")[0], // Format as YYYY-MM-DD
-	};
-
 	const createTransactionForm = useForm<CreateTransactionFormValues>({
 		resolver: zodResolver(createTransactionSchema),
 		mode: "onChange",
-		defaultValues: CREATE_TRANSACTION_DEFAULT_VALUES,
+		defaultValues: buildCreateTransactionDefaultValues(accountId),
 	});
 
+	// Reset on open and close so the proposed date is always the day the modal is opened.
 	const handleOpenChange = (next: boolean): void => {
+		createTransactionForm.reset(buildCreateTransactionDefaultValues(accountId));
 		setOpen(next);
-		if (!next) {
-			createTransactionForm.reset(CREATE_TRANSACTION_DEFAULT_VALUES);
-		}
 	};
 
 	return (
@@ -74,7 +61,7 @@ export const CreateTransaction = ({
 					<Button
 						variant="ghost"
 						size="icon-sm"
-						onClick={() => setOpen(true)}
+						onClick={() => handleOpenChange(true)}
 						aria-label="Nueva transacción"
 						className="text-primary hover:bg-primary/10"
 					>
@@ -83,7 +70,7 @@ export const CreateTransaction = ({
 				) : mode === "card" ? (
 					<button
 						type="button"
-						onClick={() => setOpen(true)}
+						onClick={() => handleOpenChange(true)}
 						className="flex aspect-16/10 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border/50 text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary hover:bg-emerald-50/30"
 					>
 						<ArrowRightLeft className="size-6" />
@@ -91,7 +78,7 @@ export const CreateTransaction = ({
 					</button>
 				) : (
 					<Button
-						onClick={() => setOpen(true)}
+						onClick={() => handleOpenChange(true)}
 						size={size}
 						className={className}
 					>
