@@ -35,7 +35,7 @@ export const BillDetail = (): React.ReactElement => {
 			backRoute={ROUTES.APP.BILLS.ROOT}
 			breadcrumbsConfig={[
 				{ label: "Inicio", href: ROUTES.APP.ROOT },
-				{ label: "Servicios", href: ROUTES.APP.BILLS.ROOT },
+				{ label: "Pagos fijos", href: ROUTES.APP.BILLS.ROOT },
 				{ label: service.name },
 			]}
 			action={<EditBill recurringExpense={service} />}

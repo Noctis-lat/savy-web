@@ -1,13 +1,11 @@
 import type { LucideIcon } from "lucide-react";
 import {
 	ArrowUpDown,
-	CalendarClock,
 	CreditCard,
 	HandCoins,
 	Landmark,
 	LayoutDashboard,
 	PieChart,
-	Receipt,
 	Repeat,
 	Settings,
 	Target,
@@ -20,6 +18,7 @@ type MenuItem = {
 	label: string;
 	href: string;
 	icon: LucideIcon;
+	activePaths?: string[];
 };
 
 type MenuGroup = {
@@ -47,9 +46,16 @@ export const menuItems: MenuGroup[] = [
 		children: [
 			{ label: "Presupuestos", href: ROUTES.APP.BUDGETS.ROOT, icon: PieChart },
 			{ label: "Metas", href: ROUTES.APP.GOALS.ROOT, icon: Target },
-			{ label: "Suscripciones", href: ROUTES.APP.SUBSCRIPTIONS.ROOT, icon: Repeat },
-			{ label: "Servicios", href: ROUTES.APP.BILLS.ROOT, icon: Receipt },
-			{ label: "Gastos recurrentes", href: ROUTES.APP.PAYMENTS.ROOT, icon: CalendarClock },
+			{
+				label: "Pagos fijos",
+				href: ROUTES.APP.FIXED_PAYMENTS.ROOT,
+				icon: Repeat,
+				activePaths: [
+					ROUTES.APP.SUBSCRIPTIONS.ROOT,
+					ROUTES.APP.BILLS.ROOT,
+					ROUTES.APP.PAYMENTS.ROOT,
+				],
+			},
 		],
 	},
 	{

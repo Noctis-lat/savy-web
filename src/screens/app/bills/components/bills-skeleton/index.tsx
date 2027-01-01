@@ -13,18 +13,7 @@ const ROW_SKELETONS = [
 
 export const BillsSkeleton = (): React.ReactElement => {
 	return (
-		<div className="flex flex-1 flex-col gap-6 p-6">
-			{/* Header */}
-			<div className="flex items-center justify-between">
-				<div className="flex items-center gap-2">
-					<Skeleton className="size-4 rounded-full" />
-					<Skeleton className="h-4 w-12" />
-					<Skeleton className="size-3 rounded-full" />
-					<Skeleton className="h-4 w-24" />
-				</div>
-				<Skeleton className="h-9 w-44 rounded-md" />
-			</div>
-
+		<div className="flex flex-col gap-5 pt-3">
 			{/* KPIs */}
 			<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 				{KPI_SKELETONS.map((key) => (
@@ -44,13 +33,9 @@ export const BillsSkeleton = (): React.ReactElement => {
 			</div>
 
 			{/* Filters */}
-			<div className="flex items-center justify-between gap-3">
-				<Skeleton className="h-9 w-full max-w-sm rounded-md" />
-				<div className="flex items-center gap-2">
-					<Skeleton className="h-9 w-28 rounded-md" />
-					<Skeleton className="h-9 w-40 rounded-md" />
-					<Skeleton className="size-9 rounded-md" />
-				</div>
+			<div className="flex items-center gap-2">
+				<Skeleton className="h-9 flex-1 rounded-md sm:max-w-sm" />
+				<Skeleton className="size-9 rounded-md" />
 			</div>
 
 			{/* List */}

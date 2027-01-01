@@ -35,7 +35,7 @@ export const PaymentDetail = (): React.ReactElement => {
 			backRoute={ROUTES.APP.PAYMENTS.ROOT}
 			breadcrumbsConfig={[
 				{ label: "Inicio", href: ROUTES.APP.ROOT },
-				{ label: "Gastos recurrentes", href: ROUTES.APP.PAYMENTS.ROOT },
+				{ label: "Pagos fijos", href: ROUTES.APP.PAYMENTS.ROOT },
 				{ label: recurringExpense.name },
 			]}
 			action={<EditPayment recurringExpense={recurringExpense} />}

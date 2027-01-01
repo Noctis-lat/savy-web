@@ -40,17 +40,18 @@ export const SubscriptionsFilters = (): React.ReactElement => {
 	};
 
 	return (
-		<div className="flex items-center justify-between gap-3">
+		<div className="flex items-center gap-2">
 			<SearchInput
 				value={search || undefined}
 				onCommit={handleSearchCommit}
 				placeholder="Buscar suscripción..."
+				className="flex-1 sm:max-w-sm"
 			/>
 			<FiltersWrapper
 				activeFilterCount={activeFilterCount}
 				hasActiveFilters={hasActiveFilters}
 				clearFilters={resetFilters}
-				direction="left"
+				direction="right"
 			>
 				<div className="flex flex-col gap-2 sm:flex-row">
 					<FilterToggle

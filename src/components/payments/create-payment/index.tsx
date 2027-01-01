@@ -16,14 +16,26 @@ import { CreatePaymentSubmit } from "./components/create-payment-submit";
 type CreatePaymentProps = {
 	mode?: "button" | "icon" | "card";
 	size?: "default" | "icon" | "xs" | "sm" | "lg" | "icon-xs" | "icon-sm" | "icon-lg";
+	/** Controlled open state: no trigger is rendered and the parent opens the modal. */
+	open?: boolean;
+	onOpenChange?: (open: boolean) => void;
 };
 
 export const CreatePayment = ({
 	mode = "button",
 	size = "default",
+	open,
+	onOpenChange,
 }: CreatePaymentProps): React.ReactElement => {
-	const [open, setOpen] = useState<boolean>(false);
+	const [internalOpen, setInternalOpen] = useState<boolean>(false);
 	const [isSaving, setIsSaving] = useState<boolean>(false);
+	const isControlled = open !== undefined;
+	const isOpen = isControlled ? open : internalOpen;
+
+	const setOpen = (next: boolean): void => {
+		if (!isControlled) setInternalOpen(next);
+		onOpenChange?.(next);
+	};
 
 	const createPaymentDefaultValues: CreateRecurringExpenseFormValues = {
 		...CREATE_RECURRING_EXPENSE_DEFAULT_VALUES,
@@ -50,13 +62,43 @@ export const CreatePayment = ({
 		closeModal();
 	};
 
+	const trigger =
+		mode === "icon" ? (
+			<Button
+				variant="ghost"
+				size="icon-sm"
+				onClick={() => setOpen(true)}
+				aria-label="Nuevo gasto recurrente"
+				className="text-primary hover:bg-primary/10"
+			>
+				<Plus className="size-4" />
+			</Button>
+		) : mode === "card" ? (
+			<button
+				type="button"
+				onClick={() => setOpen(true)}
+				className="flex aspect-16/10 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border/50 text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary hover:bg-primary/5"
+			>
+				<CalendarClock className="size-6" />
+				<span className="text-sm">Agregar gasto recurrente</span>
+			</button>
+		) : (
+			<Button
+				onClick={() => setOpen(true)}
+				size={size}
+			>
+				<Plus />
+				Nuevo gasto recurrente
+			</Button>
+		);
+
 	return (
 		<FormProvider {...createPaymentForm}>
 			<Modal
 				icon={CalendarClock}
 				title="Nuevo gasto recurrente"
 				description="Registra un nuevo gasto que se repite periódicamente"
-				openModal={open}
+				openModal={isOpen}
 				setOpenModal={handleOpenChange}
 				content={<CreatePaymentForm />}
 				actions={
@@ -68,34 +110,7 @@ export const CreatePayment = ({
 				showCancel
 				closeDisabled={isSaving}
 			>
-				{mode === "icon" ? (
-					<Button
-						variant="ghost"
-						size="icon-sm"
-						onClick={() => setOpen(true)}
-						aria-label="Nuevo gasto recurrente"
-						className="text-primary hover:bg-primary/10"
-					>
-						<Plus className="size-4" />
-					</Button>
-				) : mode === "card" ? (
-					<button
-						type="button"
-						onClick={() => setOpen(true)}
-						className="flex aspect-16/10 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border/50 text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary hover:bg-primary/5"
-					>
-						<CalendarClock className="size-6" />
-						<span className="text-sm">Agregar gasto recurrente</span>
-					</button>
-				) : (
-					<Button
-						onClick={() => setOpen(true)}
-						size={size}
-					>
-						<Plus />
-						Nuevo gasto recurrente
-					</Button>
-				)}
+				{isControlled ? undefined : trigger}
 			</Modal>
 		</FormProvider>
 	);

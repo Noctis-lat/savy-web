@@ -122,11 +122,35 @@ export const router = createBrowserRouter([
 									})),
 							},
 							{
-								path: ROUTES.APP.SUBSCRIPTIONS.ROOT,
 								lazy: () =>
-									import("@/screens/app/subscriptions").then((m) => ({
-										Component: m.Subscriptions,
+									import("@/screens/app/fixed-payments").then((m) => ({
+										Component: m.FixedPayments,
 									})),
+								children: [
+									{
+										path: ROUTES.APP.FIXED_PAYMENTS.ROOT,
+										lazy: () =>
+											import("@/screens/app/fixed-payments/general").then((m) => ({
+												Component: m.FixedPaymentsGeneral,
+											})),
+									},
+									{
+										path: ROUTES.APP.SUBSCRIPTIONS.ROOT,
+										lazy: () =>
+											import("@/screens/app/subscriptions").then((m) => ({
+												Component: m.Subscriptions,
+											})),
+									},
+									{
+										path: ROUTES.APP.BILLS.ROOT,
+										lazy: () => import("@/screens/app/bills").then((m) => ({ Component: m.Bills })),
+									},
+									{
+										path: ROUTES.APP.PAYMENTS.ROOT,
+										lazy: () =>
+											import("@/screens/app/payments").then((m) => ({ Component: m.Payments })),
+									},
+								],
 							},
 							{
 								path: ROUTES.APP.SUBSCRIPTIONS.DETAIL,
@@ -136,20 +160,11 @@ export const router = createBrowserRouter([
 									})),
 							},
 							{
-								path: ROUTES.APP.BILLS.ROOT,
-								lazy: () => import("@/screens/app/bills").then((m) => ({ Component: m.Bills })),
-							},
-							{
 								path: ROUTES.APP.BILLS.DETAIL,
 								lazy: () =>
 									import("@/screens/app/bills/bill-detail").then((m) => ({
 										Component: m.BillDetail,
 									})),
-							},
-							{
-								path: ROUTES.APP.PAYMENTS.ROOT,
-								lazy: () =>
-									import("@/screens/app/payments").then((m) => ({ Component: m.Payments })),
 							},
 							{
 								path: ROUTES.APP.PAYMENTS.DETAIL,

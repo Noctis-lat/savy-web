@@ -36,6 +36,9 @@ export const ROUTES = {
 			ROOT: "/app/goals",
 			DETAIL: "/app/goals/:goal_id",
 		},
+		FIXED_PAYMENTS: {
+			ROOT: "/app/fixed-payments",
+		},
 		SUBSCRIPTIONS: {
 			ROOT: "/app/subscriptions",
 			DETAIL: "/app/subscriptions/:subscription_id",
