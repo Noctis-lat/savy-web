@@ -7,8 +7,12 @@ import { PaymentsKpis } from "./components/payments-kpis";
 import { PaymentsList } from "./components/payments-list";
 import { PaymentsSkeleton } from "./components/payments-skeleton";
 
+/** The KPIs of this tab only count unclassified recurring expenses, like its list. */
+const PAYMENTS_KPIS_PARAMS: RecurringExpenseParams = { type: "UNCLASSIFIED" };
+
 export const Payments = (): React.ReactElement => {
-	const { recurringExpensesInfo, total, isLoading } = useQueryRecurringExpenses();
+	const { recurringExpensesInfo, total, isLoading } =
+		useQueryRecurringExpenses(PAYMENTS_KPIS_PARAMS);
 
 	if (isLoading) {
 		return <PaymentsSkeleton />;

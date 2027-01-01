@@ -60,6 +60,14 @@ describe("Payments screen", () => {
 		expect(screen.getByText("Sin gastos recurrentes para mostrar")).toBeInTheDocument();
 	});
 
+	it("scopes the KPI query to unclassified recurring expenses", () => {
+		mockQueryPayments({ recurringExpensesInfo: INFO_FIXTURE, total: 1 });
+
+		render(<Payments />);
+
+		expect(useQueryRecurringExpenses).toHaveBeenCalledWith({ type: "UNCLASSIFIED" });
+	});
+
 	it("renders the create action and content without its own breadcrumbs", () => {
 		mockQueryPayments({ recurringExpensesInfo: INFO_FIXTURE, total: 3 });
 
