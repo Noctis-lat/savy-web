@@ -7,13 +7,13 @@ export const PAYMENTS_DEFAULT_FILTERS: PaymentsFilters = {
 };
 
 export const PAYMENTS_STATUS_OPTIONS: Option[] = [
-	{ label: "Activas", value: "active" },
-	{ label: "Desactivadas", value: "inactive" },
-	{ label: "Todas", value: "all" },
+	{ label: "Activos", value: "active" },
+	{ label: "Desactivados", value: "inactive" },
+	{ label: "Todos", value: "all" },
 ];
 
 export const PAYMENTS_FREQUENCY_OPTIONS: Option[] = [
-	{ label: "Todas", value: "all" },
+	{ label: "Todas las frecuencias", value: "all" },
 	{ label: "Semanal", value: "WEEKLY" },
 	{ label: "Quincenal", value: "BIWEEKLY" },
 	{ label: "Mensual", value: "MONTHLY" },

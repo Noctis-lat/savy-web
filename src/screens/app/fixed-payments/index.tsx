@@ -12,11 +12,15 @@ export const FixedPayments = (): React.ReactElement => {
 	const activeTab =
 		FIXED_PAYMENTS_TABS.find((tab) => tab.value === pathname) ?? FIXED_PAYMENTS_TABS[0];
 
-	const breadcrumbsConfig: BreadcrumbItemConfig[] = [
-		{ label: "Inicio", href: ROUTES.APP.ROOT },
-		{ label: "Pagos fijos", href: ROUTES.APP.SUBSCRIPTIONS.ROOT },
-		{ label: activeTab.label },
-	];
+	const isGeneralTab = activeTab.value === ROUTES.APP.FIXED_PAYMENTS.ROOT;
+
+	const breadcrumbsConfig: BreadcrumbItemConfig[] = isGeneralTab
+		? [{ label: "Inicio", href: ROUTES.APP.ROOT }, { label: "Pagos fijos" }]
+		: [
+				{ label: "Inicio", href: ROUTES.APP.ROOT },
+				{ label: "Pagos fijos", href: ROUTES.APP.FIXED_PAYMENTS.ROOT },
+				{ label: activeTab.label },
+			];
 
 	return (
 		<Screen
@@ -25,7 +29,7 @@ export const FixedPayments = (): React.ReactElement => {
 		>
 			<AppNavigationTabs
 				config={FIXED_PAYMENTS_TABS}
-				defaultValue={ROUTES.APP.SUBSCRIPTIONS.ROOT}
+				defaultValue={ROUTES.APP.FIXED_PAYMENTS.ROOT}
 				action={<FixedPaymentsAction />}
 			/>
 		</Screen>

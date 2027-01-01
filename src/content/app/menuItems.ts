@@ -48,9 +48,13 @@ export const menuItems: MenuGroup[] = [
 			{ label: "Metas", href: ROUTES.APP.GOALS.ROOT, icon: Target },
 			{
 				label: "Pagos fijos",
-				href: ROUTES.APP.SUBSCRIPTIONS.ROOT,
+				href: ROUTES.APP.FIXED_PAYMENTS.ROOT,
 				icon: Repeat,
-				activePaths: [ROUTES.APP.BILLS.ROOT, ROUTES.APP.PAYMENTS.ROOT],
+				activePaths: [
+					ROUTES.APP.SUBSCRIPTIONS.ROOT,
+					ROUTES.APP.BILLS.ROOT,
+					ROUTES.APP.PAYMENTS.ROOT,
+				],
 			},
 		],
 	},

@@ -11,6 +11,9 @@ vi.mock("@/components/subscriptions/create-subscription", () => ({
 vi.mock("@/components/bills/create-bill", () => ({
 	CreateBill: () => <button type="button">Nuevo servicio</button>,
 }));
+vi.mock("@/components/payments/add-fixed-payment-menu", () => ({
+	AddFixedPaymentMenu: () => <button type="button">Agregar pago fijo</button>,
+}));
 vi.mock("@/components/payments/create-payment", () => ({
 	CreatePayment: () => <button type="button">Nuevo gasto recurrente</button>,
 }));
@@ -21,6 +24,7 @@ const renderFixedPayments = (initialPath: string): void => {
 			{
 				Component: FixedPayments,
 				children: [
+					{ path: ROUTES.APP.FIXED_PAYMENTS.ROOT, element: <p>general-content</p> },
 					{ path: ROUTES.APP.SUBSCRIPTIONS.ROOT, element: <p>subscriptions-content</p> },
 					{ path: ROUTES.APP.BILLS.ROOT, element: <p>bills-content</p> },
 					{ path: ROUTES.APP.PAYMENTS.ROOT, element: <p>payments-content</p> },
@@ -35,6 +39,7 @@ const renderFixedPayments = (initialPath: string): void => {
 
 describe("FixedPayments layout", () => {
 	it.each([
+		[ROUTES.APP.FIXED_PAYMENTS.ROOT, "General", "general-content"],
 		[ROUTES.APP.SUBSCRIPTIONS.ROOT, "Suscripciones", "subscriptions-content"],
 		[ROUTES.APP.BILLS.ROOT, "Servicios", "bills-content"],
 		[ROUTES.APP.PAYMENTS.ROOT, "Gastos recurrentes", "payments-content"],
@@ -55,6 +60,37 @@ describe("FixedPayments layout", () => {
 		expect(breadcrumbs).toHaveTextContent("Servicios");
 	});
 
+	it("lists General as the first tab", async () => {
+		renderFixedPayments(ROUTES.APP.FIXED_PAYMENTS.ROOT);
+
+		await screen.findByText("general-content");
+		expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
+			"General",
+			"Suscripciones",
+			"Servicios",
+			"Gastos recurrentes",
+		]);
+	});
+
+	it("renders only the group breadcrumb on the General tab", async () => {
+		renderFixedPayments(ROUTES.APP.FIXED_PAYMENTS.ROOT);
+
+		const breadcrumbs = await screen.findByRole("navigation", { name: /breadcrumb/i });
+
+		expect(breadcrumbs).toHaveTextContent("Pagos fijos");
+		expect(breadcrumbs).not.toHaveTextContent("General");
+		expect(screen.queryByRole("link", { name: "Pagos fijos" })).not.toBeInTheDocument();
+	});
+
+	it("links the group breadcrumb of a type tab to the General tab", async () => {
+		renderFixedPayments(ROUTES.APP.PAYMENTS.ROOT);
+
+		expect(await screen.findByRole("link", { name: "Pagos fijos" })).toHaveAttribute(
+			"href",
+			ROUTES.APP.FIXED_PAYMENTS.ROOT,
+		);
+	});
+
 	it("navigates to the selected tab content", async () => {
 		const user = userEvent.setup();
 		renderFixedPayments(ROUTES.APP.SUBSCRIPTIONS.ROOT);
@@ -71,6 +107,7 @@ describe("FixedPayments layout", () => {
 	});
 
 	it.each([
+		[ROUTES.APP.FIXED_PAYMENTS.ROOT, "Agregar pago fijo"],
 		[ROUTES.APP.SUBSCRIPTIONS.ROOT, "Nueva suscripción"],
 		[ROUTES.APP.BILLS.ROOT, "Nuevo servicio"],
 		[ROUTES.APP.PAYMENTS.ROOT, "Nuevo gasto recurrente"],
@@ -78,6 +115,6 @@ describe("FixedPayments layout", () => {
 		renderFixedPayments(path);
 
 		expect(await screen.findByRole("button", { name: actionLabel })).toBeInTheDocument();
-		expect(screen.getAllByRole("button", { name: /^Nuev/ })).toHaveLength(1);
+		expect(screen.getAllByRole("button", { name: /^(Nuev|Agregar)/ })).toHaveLength(1);
 	});
 });

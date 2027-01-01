@@ -128,6 +128,13 @@ export const router = createBrowserRouter([
 									})),
 								children: [
 									{
+										path: ROUTES.APP.FIXED_PAYMENTS.ROOT,
+										lazy: () =>
+											import("@/screens/app/fixed-payments/general").then((m) => ({
+												Component: m.FixedPaymentsGeneral,
+											})),
+									},
+									{
 										path: ROUTES.APP.SUBSCRIPTIONS.ROOT,
 										lazy: () =>
 											import("@/screens/app/subscriptions").then((m) => ({
