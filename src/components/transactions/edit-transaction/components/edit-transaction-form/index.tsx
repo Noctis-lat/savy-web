@@ -1,5 +1,5 @@
 import type React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { FormAsyncSelect } from "@/components/design-system/patterns/forms/form-async-select";
 import { FormDatePicker } from "@/components/design-system/patterns/forms/form-date-picker";
@@ -12,6 +12,7 @@ import { useQueryCategories } from "@/hooks/categories/useQueryCategories";
 import type { UpdateTransactionFormValues } from "@/schemas/transactions/updateTransactionSchema";
 import { formatAccountOptions } from "@/utils/accounts/formatAccountOptions";
 import { formatCategoryOptions } from "@/utils/categories/formatCategoryOptions";
+import { getTransactionCategoryType } from "@/utils/transactions/getTransactionCategoryType";
 
 export const EditTransactionForm = (): React.ReactElement => {
 	const editTransactionForm = useFormContext<UpdateTransactionFormValues>();
@@ -30,8 +31,11 @@ export const EditTransactionForm = (): React.ReactElement => {
 	const selectedType = useWatch({ control, name: "type" });
 	const selectedAccountId = useWatch({ control, name: "accountId" });
 
-	const categoryType = selectedType === "INCOME" ? "INCOME" : "EXPENSE";
+	const categoryType = getTransactionCategoryType(selectedType);
 	const { categories } = useQueryCategories(selectedType === "TRANSFER" ? undefined : categoryType);
+
+	// Starts at the loaded transaction's category type so the saved category survives the first render.
+	const previousCategoryTypeRef = useRef<CategoryType>(categoryType);
 
 	const showDestinationAccount = selectedType === "TRANSFER" || selectedType === "PAYMENT";
 
@@ -46,6 +50,12 @@ export const EditTransactionForm = (): React.ReactElement => {
 			setValue("categoryId", undefined);
 		}
 	}, [selectedType, setValue]);
+
+	useEffect(() => {
+		if (previousCategoryTypeRef.current === categoryType) return;
+		previousCategoryTypeRef.current = categoryType;
+		setValue("categoryId", undefined);
+	}, [categoryType, setValue]);
 
 	const accountOptions = formatAccountOptions(accounts ?? []);
 	const destinationAccountOptions = formatAccountOptions(accounts ?? [], selectedAccountId);

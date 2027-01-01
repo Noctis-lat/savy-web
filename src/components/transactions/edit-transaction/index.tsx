@@ -42,11 +42,13 @@ export const EditTransaction = ({
 		defaultValues,
 	});
 
+	// Resets on open, not on close: the dialog keeps the form mounted during its exit
+	// animation, and a reset there would let the form effects clear the restored category.
 	const handleOpenChange = (next: boolean): void => {
-		setOpen(next);
-		if (!next) {
+		if (next) {
 			editTransactionForm.reset(defaultValues);
 		}
+		setOpen(next);
 	};
 
 	return (
@@ -70,7 +72,7 @@ export const EditTransaction = ({
 					<Button
 						variant="ghost"
 						size="icon-sm"
-						onClick={() => setOpen(true)}
+						onClick={() => handleOpenChange(true)}
 						aria-label="Editar transacción"
 						className="text-primary hover:bg-primary/10"
 					>
@@ -78,7 +80,7 @@ export const EditTransaction = ({
 					</Button>
 				) : (
 					<Button
-						onClick={() => setOpen(true)}
+						onClick={() => handleOpenChange(true)}
 						size={size}
 					>
 						<Pencil className="size-4" />
