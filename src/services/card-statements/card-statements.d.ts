@@ -110,11 +110,7 @@ type CardStatementService = {
 	getCardStatements: (params?: CardStatementParams) => Promise<CardStatement[]>;
 	getCardStatement: (id: string) => Promise<CardStatement>;
 	getCardStatementTransactions: (id: string) => Promise<StatementTransaction[]>;
-	createCardStatement: (payload: CreateCardStatementPayload) => Promise<CardStatement>;
-	updateCardStatement: (id: string, payload: UpdateCardStatementPayload) => Promise<CardStatement>;
-	deleteCardStatement: (id: string) => Promise<void>;
 	deleteCardStatementPermanent: (id: string) => Promise<void>;
-	activateCardStatement: (id: string) => Promise<CardStatement>;
 };
 
 // ====================== METHOD TYPES =========================
@@ -124,19 +120,4 @@ type CardStatementParams = {
 	isPaid?: boolean;
 	sortBy?: "periodEnd" | "balance" | "createdAt";
 	order?: "asc" | "desc";
-};
-
-type CreateCardStatementPayload = {
-	creditCardId: string;
-	periodStart: string;
-	periodEnd: string;
-	balance: number;
-	minPayment: number;
-	noInterestPayment: number;
-	interestAmount?: number;
-};
-
-type UpdateCardStatementPayload = {
-	paidAmount?: number;
-	isPaid?: boolean;
 };

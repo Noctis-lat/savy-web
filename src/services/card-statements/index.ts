@@ -20,33 +20,7 @@ export const cardStatementService: CardStatementService = {
 		return unwrap<StatementTransaction[]>(response);
 	},
 
-	createCardStatement: async (payload: CreateCardStatementPayload): Promise<CardStatement> => {
-		const response = await httpClient.post<APIResponse<CardStatement>>("/card-statements", payload);
-		return unwrap<CardStatement>(response);
-	},
-
-	updateCardStatement: async (
-		id: string,
-		payload: UpdateCardStatementPayload,
-	): Promise<CardStatement> => {
-		const response = await httpClient.patch<APIResponse<CardStatement>>(
-			`/card-statements/${id}`,
-			payload,
-		);
-		return unwrap<CardStatement>(response);
-	},
-
-	deleteCardStatement: async (id: string): Promise<void> => {
-		await httpClient.delete(`/card-statements/${id}`);
-	},
 	deleteCardStatementPermanent: async (id: string): Promise<void> => {
 		await httpClient.delete(`/card-statements/${id}/permanent`);
-	},
-
-	activateCardStatement: async (id: string): Promise<CardStatement> => {
-		const response = await httpClient.patch<APIResponse<CardStatement>>(
-			`/card-statements/${id}/activate`,
-		);
-		return unwrap<CardStatement>(response);
 	},
 };
