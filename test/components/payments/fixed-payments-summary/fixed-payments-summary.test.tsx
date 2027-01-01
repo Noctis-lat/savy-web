@@ -38,38 +38,4 @@ describe("FixedPaymentsSummary", () => {
 
 		expect(screen.getByText("1 activo")).toBeInTheDocument();
 	});
-
-	it("summarizes the selected type against the rest", () => {
-		render(
-			<FixedPaymentsSummary
-				monthlyByType={MONTHLY_BY_TYPE}
-				activeCount={4}
-				selectedType="UNCLASSIFIED"
-				selectedCount={1}
-			/>,
-		);
-
-		expect(screen.getByText("Gastos recurrentes al mes")).toBeInTheDocument();
-		expect(screen.getByText("1 de 4 pagos fijos")).toBeInTheDocument();
-		expect(screen.getByText("$500.00", { selector: ".text-3xl" })).toBeInTheDocument();
-		expect(screen.getByText("50 % de tus pagos fijos")).toBeInTheDocument();
-		expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
-			"Recurrentes$500.00",
-			"Resto$500.00",
-		]);
-	});
-
-	it("shows a zero share without fixed payments", () => {
-		render(
-			<FixedPaymentsSummary
-				monthlyByType={{ SUBSCRIPTION: 0, SERVICE: 0, UNCLASSIFIED: 0 }}
-				activeCount={1}
-				selectedType="SERVICE"
-				selectedCount={0}
-			/>,
-		);
-
-		expect(screen.getByText("0 % de tus pagos fijos")).toBeInTheDocument();
-		expect(screen.getByText("0 de 1 pago fijo")).toBeInTheDocument();
-	});
 });

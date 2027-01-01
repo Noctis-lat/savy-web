@@ -22,10 +22,6 @@ type Story = StoryObj<typeof meta>;
 
 export const AllTypes: Story = {};
 
-export const SelectedType: Story = {
-	args: { selectedType: "SUBSCRIPTION", selectedCount: 3 },
-};
-
 export const Empty: Story = {
 	args: {
 		monthlyByType: { SUBSCRIPTION: 0, SERVICE: 0, UNCLASSIFIED: 0 },
