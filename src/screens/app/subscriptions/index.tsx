@@ -1,7 +1,5 @@
 import type React from "react";
-import { ROUTES } from "@/app/router/routes";
 import { Empty } from "@/components/design-system/patterns/feedback/empty";
-import { Screen } from "@/components/design-system/primitives/screen";
 import { CreateSubscription } from "@/components/subscriptions/create-subscription";
 import { useQuerySubscriptions } from "@/hooks/subscriptions/useQuerySubscriptions";
 import { SubscriptionsFilters } from "./components/subscriptions-filters";
@@ -26,17 +24,16 @@ export const Subscriptions = (): React.ReactElement => {
 	}
 
 	return (
-		<Screen
-			backRoute={ROUTES.APP.DASHBOARD}
-			breadcrumbsConfig={[{ label: "Inicio", href: ROUTES.APP.ROOT }, { label: "Suscripciones" }]}
-			action={<CreateSubscription mode="button" />}
-		>
+		<div className="flex flex-col gap-6 py-4">
+			<div className="flex justify-end">
+				<CreateSubscription mode="button" />
+			</div>
 			<SubscriptionsKpis
 				info={subscriptionsInfo}
 				total={total}
 			/>
 			<SubscriptionsFilters />
 			<SubscriptionsList />
-		</Screen>
+		</div>
 	);
 };

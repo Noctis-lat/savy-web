@@ -13,15 +13,9 @@ const ROW_SKELETONS = [
 
 export const SubscriptionsSkeleton = (): React.ReactElement => {
 	return (
-		<div className="flex flex-1 flex-col gap-6 p-6">
-			{/* Header */}
-			<div className="flex items-center justify-between">
-				<div className="flex items-center gap-2">
-					<Skeleton className="size-4 rounded-full" />
-					<Skeleton className="h-4 w-12" />
-					<Skeleton className="size-3 rounded-full" />
-					<Skeleton className="h-4 w-24" />
-				</div>
+		<div className="flex flex-col gap-6 py-4">
+			{/* Create action */}
+			<div className="flex justify-end">
 				<Skeleton className="h-9 w-44 rounded-md" />
 			</div>
 

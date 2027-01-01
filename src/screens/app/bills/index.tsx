@@ -1,8 +1,6 @@
 import type React from "react";
-import { ROUTES } from "@/app/router/routes";
 import { CreateBill } from "@/components/bills/create-bill";
 import { Empty } from "@/components/design-system/patterns/feedback/empty";
-import { Screen } from "@/components/design-system/primitives/screen";
 import { useQueryServices } from "@/hooks/services/useQueryServices";
 import { BillsFilters } from "./components/bills-filters";
 import { BillsKpis } from "./components/bills-kpis";
@@ -26,17 +24,16 @@ export const Bills = (): React.ReactElement => {
 	}
 
 	return (
-		<Screen
-			backRoute={ROUTES.APP.DASHBOARD}
-			breadcrumbsConfig={[{ label: "Inicio", href: ROUTES.APP.ROOT }, { label: "Servicios" }]}
-			action={<CreateBill mode="button" />}
-		>
+		<div className="flex flex-col gap-6 py-4">
+			<div className="flex justify-end">
+				<CreateBill mode="button" />
+			</div>
 			<BillsKpis
 				info={servicesInfo}
 				total={total}
 			/>
 			<BillsFilters />
 			<BillsList />
-		</Screen>
+		</div>
 	);
 };
