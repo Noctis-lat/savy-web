@@ -13,5 +13,6 @@ export { profileKeys } from "./profile";
 export { recurringExpenseKeys } from "./recurring-expenses";
 export { savingsGoalKeys } from "./savings-goals";
 export { serviceKeys } from "./services";
+export { statementReconciliationKeys } from "./statement-reconciliation";
 export { subscriptionKeys } from "./subscriptions";
 export { transactionKeys } from "./transactions";
